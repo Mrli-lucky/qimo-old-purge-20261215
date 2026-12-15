@@ -1,0 +1,12 @@
+﻿期末救星 · 公益版 文件校验
+=================================
+文件：期末救星-公益版.apk
+大小：355089107 字节（338.64 MB）
+SHA-256：8AE2A3119BD442E68CB4581EC971C127EA1AD01289EAFA8F95E1AA429C37FC65
+
+校验方法（Windows PowerShell）：
+  Get-FileHash .\期末救星-公益版.apk -Algorithm SHA256
+
+签名方案：v1 + v2 + v3 全部通过
+证书 DN：CN=GongYi Study Assistant, O=GY, C=CN
+证书 SHA-256：536bc4e55270b10c6da4d3413fcddbe54a3a343577d0c47ab8382439522d7322

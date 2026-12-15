@@ -1,0 +1,14 @@
+﻿# 大文件一律不进 git，走 Releases
+*.apk
+*.aab
+*.zip
+*.7z
+*.rar
+
+# 签名私钥 —— 绝对不能进公开仓库
+*.jks
+*.keystore
+
+# 构建产物
+__pycache__/
+*.log
