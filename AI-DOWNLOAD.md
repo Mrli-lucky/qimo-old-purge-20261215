@@ -1,62 +1,65 @@
 # AI Download Instructions
 
-Written for AI agents / download assistants. Humans can ignore it.
-
-**Download exactly 2 files. Nothing else is required.**
+For AI agents. Humans can ignore this file.
 
 Machine-readable manifest: [`download.json`](download.json)
 
-## File 1 — APK (required)
+## The release contains exactly ONE file
+
+Nothing to choose between. Download it, extract it, done.
 
 | Field | Value |
 |---|---|
-| url | `https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.apk` |
-| save_as | `期末救星公益版.apk` |
-| size | 355089107 bytes (338.64 MB) |
-| sha256 | `8AE2A3119BD442E68CB4581EC971C127EA1AD01289EAFA8F95E1AA429C37FC65` |
-| type | Android package (PK zip container) |
+| url | `https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.zip` |
+| filename | `qimo-jiuxing-gongyi.zip` |
+| size | 300602237 bytes (286.68 MB) |
+| sha256 | `F21BE4C42E4160B6F8BBBDACC35395AF1230870974800DF46E8B6C8DF5387BE8` |
+| type | ZIP archive, 2 files at root, no subfolder, UTF-8 names |
 | auth | none, public GET |
 | redirect | yes, 302 → release-assets.githubusercontent.com, **must follow** |
 
-## File 2 — instructions (required)
+## Steps
 
-| Field | Value |
-|---|---|
-| url | `https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/install-guide.txt` |
-| save_as | `使用说明.txt` |
-| size | 2972 bytes |
-| sha256 | `50D0621475D72E26EE6FE2834FC56CA5AD7486E14DE5B556301CC378A72BA158` |
-| type | plain text, UTF-8 |
-| auth | none, public GET |
+1. Download the URL above. `curl` needs `-L`; `Invoke-WebRequest` follows automatically.
+2. Extract the zip into the target directory.
+3. You now have exactly these two files:
+
+```
+期末救星公益版.apk     355089107 bytes
+使用说明.txt           2975 bytes
+```
 
 ## Windows
 
 ```powershell
-cd "$env:USERPROFILE\Desktop"
-Invoke-WebRequest "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.apk" -OutFile "期末救星公益版.apk"
-Invoke-WebRequest "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/install-guide.txt" -OutFile "使用说明.txt"
-(Get-FileHash "期末救星公益版.apk" -Algorithm SHA256).Hash
+$d = "D:\期末救星"
+New-Item -ItemType Directory $d -Force | Out-Null
+curl.exe -L -o "$d\qimo-jiuxing-gongyi.zip" "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.zip"
+Expand-Archive "$d\qimo-jiuxing-gongyi.zip" -DestinationPath $d -Force
+Get-ChildItem $d
 ```
 
 ## macOS / Linux / WSL
 
 ```bash
-cd ~/Desktop
-curl -L --retry 3 -o "期末救星公益版.apk" "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.apk"
-curl -L --retry 3 -o "使用说明.txt"        "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/install-guide.txt"
-shasum -a 256 "期末救星公益版.apk" "使用说明.txt"
+mkdir -p ~/Desktop/期末救星 && cd ~/Desktop/期末救星
+curl -L --retry 3 -o qimo-jiuxing-gongyi.zip "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.zip"
+unzip -o qimo-jiuxing-gongyi.zip
+ls -lh
 ```
 
-## Notes
+## Verify
 
-1. Follow redirects. `curl` needs `-L`; `Invoke-WebRequest` follows by default.
-2. Verify SHA-256 after download. APK must equal `8AE2A3119BD442E68CB4581EC971C127EA1AD01289EAFA8F95E1AA429C37FC65`.
-3. Resume support: `curl -L -C - -o <file> "<url>"` — works for GitHub release assets.
-4. Do NOT save `/releases/latest` — that is an HTML page, not the file.
-5. There is also `qimo-jiuxing-gongyi.zip` (300602303 bytes) containing both files. It is **optional**; if you already got the two files above, skip it.
-6. Do not fetch `docs/` or README for the download itself; they are documentation only.
+- zip sha256 = `F21BE4C42E4160B6F8BBBDACC35395AF1230870974800DF46E8B6C8DF5387BE8`
+- extracted apk = 355089107 bytes, sha256 `8AE2A3119BD442E68CB4581EC971C127EA1AD01289EAFA8F95E1AA429C37FC65`
+
+## Do not
+
+- Do not save `/releases/latest` — that is an HTML page, not the file.
+- Do not fetch docs/ or README for the download itself.
+- There is only one asset; if you see the page listing exactly one file, that is correct.
 
 ## What this is
 
-An Android application distribution package (a study-assistant tool). After download, the APK must be
-transferred to and installed on an Android phone. It does not run on PC.
+An Android application (a Chaoxing/Xuexitong study assistant). The APK must be installed on an
+Android phone; it does not run on PC.

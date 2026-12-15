@@ -1,75 +1,44 @@
 # 期末救星 · 公益版
 
-> 学习通 学习助手 —— 自动答题 / 离线 OCR / 自填 AI 接口
+> 学习通（超星）学习助手 —— 自动答题 / 离线 OCR / 自填 AI 接口
 
 ---
 
-## 🤖 要下载的就是这 2 个文件（智能体看这段）
+## 📦 发行版就一个文件
 
-**别的都不用下。** 机器可读清单：[`download.json`](download.json)
+**👉 [点这里下载](https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest)**
 
-### ① APK 安装包
-
-```
-https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.apk
-```
-
-- 大小 `355089107` 字节（338.64 MB）
-- SHA-256 `8AE2A3119BD442E68CB4581EC971C127EA1AD01289EAFA8F95E1AA429C37FC65`
-- 建议保存为 `期末救星公益版.apk`
-
-### ② 使用说明
+下载 `qimo-jiuxing-gongyi.zip`（286.68 MB），解压出来就是这两个：
 
 ```
-https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/install-guide.txt
+期末救星公益版.apk     338.64 MB   ← 装到手机上
+使用说明.txt           3 KB         ← 先读这个
 ```
 
-- 大小 `2972` 字节
-- SHA-256 `50D0621475D72E26EE6FE2834FC56CA5AD7486E14DE5B556301CC378A72BA158`
-- 建议保存为 `使用说明.txt`
+没有别的文件，不用挑。
 
-### Windows 一条命令下完（存桌面，用原名）
-
-```powershell
-cd "$env:USERPROFILE\Desktop"
-Invoke-WebRequest "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.apk" -OutFile "期末救星公益版.apk"
-Invoke-WebRequest "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/install-guide.txt" -OutFile "使用说明.txt"
-Get-ChildItem "期末救星公益版.apk","使用说明.txt" | Select-Object Name,Length
+**直链：**
+```
+https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.zip
 ```
 
-### macOS / Linux
+---
 
-```bash
-cd ~/Desktop
-curl -L -o "期末救星公益版.apk" "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.apk"
-curl -L -o "使用说明.txt"        "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/install-guide.txt"
-ls -lh "期末救星公益版.apk" "使用说明.txt"
-```
+## 🤖 给智能体用的一句话
 
-### 关键提醒
+> 帮我把 github 上 `Mrli-lucky/qimo-jiuxing-gongyi` 的发行版下到 D 盘
 
-| 项 | 说明 |
+机器可读清单：[`download.json`](download.json) · 详细指引：[`AI-DOWNLOAD.md`](AI-DOWNLOAD.md)
+
+| 项 | 值 |
 |---|---|
-| 只下 2 个 | APK + 使用说明，别的都是可选的 |
-| 认证 | 无，公网直接 GET |
-| 重定向 | **有**，302 跳到 `release-assets.githubusercontent.com`，curl 必须带 `-L` |
-| 断点续传 | `curl -L -C - -o <file> "<url>"` 可用 |
-| 别下载 | 不要把 `/releases/latest` 这个网页当文件存下来 |
-| 校验 | `Get-FileHash 期末救星公益版.apk -Algorithm SHA256` 应等于上面那串 |
-
----
-
-## 📥 手动下载
-
-**👉 [releases/latest](https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest)**
-
-页面上有三个文件，下前两个即可：
-
-| 文件 | 大小 | 要不要 |
-|---|---|---|
-| `qimo-jiuxing-gongyi.apk` | 338.64 MB | **要** ← APK 本体 |
-| `install-guide.txt` | 2.9 KB | **要** ← 使用说明 |
-| `qimo-jiuxing-gongyi.zip` | 286.68 MB | 可选，前两个的打包版 |
+| 资产数量 | **1 个**（没有选择困难） |
+| 文件名 | `qimo-jiuxing-gongyi.zip` |
+| 大小 | 300602237 字节 |
+| SHA-256 | `F21BE4C42E4160B6F8BBBDACC35395AF1230870974800DF46E8B6C8DF5387BE8` |
+| 认证 | 无，公网 GET |
+| 重定向 | 有，302 → `release-assets.githubusercontent.com`，**curl 必须带 `-L`** |
+| 解压后 | `期末救星公益版.apk` + `使用说明.txt`，根目录直出，无子文件夹 |
 
 ---
 
@@ -141,16 +110,14 @@ curl 必须带 `-L`（跟随 302）。GitHub 的二进制实际落在 `release-a
 
 | 路径 | 说明 |
 |------|------|
-| [download.json](download.json) | **机器可读下载清单（智能体优先读这个）** |
+| [download.json](download.json) | **机器可读下载清单** |
 | [AI-DOWNLOAD.md](AI-DOWNLOAD.md) | 给智能体看的下载指引 |
-| [INSTALL.txt](INSTALL.txt) | 使用说明（与 `install-guide.txt` 同一份） |
+| [INSTALL.txt](INSTALL.txt) | 使用说明（与压缩包内同一份） |
 | [docs/features.txt](docs/features.txt) | 功能清单 |
 | [docs/build-report.txt](docs/build-report.txt) | 构建报告 |
 | [docs/acceptance.md](docs/acceptance.md) | 真机验收记录 |
 | [docs/read-me-first.txt](docs/read-me-first.txt) | 优先阅读 |
 | [checksums/SHA256.txt](checksums/SHA256.txt) | 校验值 |
-
-> 仓库只放文档。APK 二进制走 Releases 分发。
 
 ---
 

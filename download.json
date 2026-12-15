@@ -1,43 +1,34 @@
 {
-  "purpose": "让智能体下载指定的 2 个文件到桌面。只下这两个，不要下别的。",
+  "purpose": "发行版里只有一个文件：qimo-jiuxing-gongyi.zip。下载它，解压，得到 2 个文件。",
   "repo": "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi",
   "release": "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest",
-  "note": "URL 会 302 跳转到 release-assets.githubusercontent.com，curl 必须带 -L，Invoke-WebRequest 默认跟随。断点续传用 curl -L -C -。不要把 .zip 当成目标，它是可选的打包版。",
-  "files": [
+  "single_asset": true,
+  "asset": {
+    "name": "qimo-jiuxing-gongyi.zip",
+    "url": "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.zip",
+    "size": 300602237,
+    "sha256": "F21BE4C42E4160B6F8BBBDACC35395AF1230870974800DF46E8B6C8DF5387BE8",
+    "type": "zip"
+  },
+  "extract_to": [
     {
-      "order": 1,
-      "save_as": "期末救星公益版.apk",
-      "aliases": ["qimo-jiuxing-gongyi.apk", "期末救星-公益版.apk"],
-      "role": "android-apk",
-      "description": "Android 安装包，装到手机上用",
-      "url": "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.apk",
+      "name": "期末救星公益版.apk",
       "size": 355089107,
       "sha256": "8AE2A3119BD442E68CB4581EC971C127EA1AD01289EAFA8F95E1AA429C37FC65",
-      "required": true
+      "role": "android-apk"
     },
     {
-      "order": 2,
-      "save_as": "使用说明.txt",
-      "aliases": ["install-guide.txt"],
-      "role": "instructions",
-      "description": "安装和使用说明，纯文本",
-      "url": "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/install-guide.txt",
-      "size": 2972,
-      "sha256": "50D0621475D72E26EE6FE2834FC56CA5AD7486E14DE5B556301CC37872BA158",
-      "required": true
+      "name": "使用说明.txt",
+      "size": 2975,
+      "sha256": "50D0621475D72E26EE6FE2834FC56CA5AD7486E14DE5B556301CC378A72BA158",
+      "role": "instructions"
     }
   ],
-  "optional": [
-    {
-      "save_as": "qimo-jiuxing-gongyi.zip",
-      "role": "both-files-in-one-zip",
-      "url": "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.zip",
-      "size": 300602303,
-      "sha256": "6AB2B33D36748F52D038E277E248C7B5700EC1AA1B032946FC733EAA2D6C3EB3",
-      "required": false,
-      "note": "上面两个文件的原样打包版。已经下了前两个就不用下这个。"
-    }
+  "notes": [
+    "URL 会 302 跳转，curl 必须带 -L，Invoke-WebRequest 默认跟随",
+    "压缩包内是 UTF-8 文件名，Windows 资源管理器解压不乱码",
+    "压缩包根目录直接就是这 2 个文件，没有子文件夹",
+    "断点续传: curl -L -C - -o <file> <url>"
   ],
-  "windows_oneliner": "cd $env:USERPROFILE\\Desktop; Invoke-WebRequest 'https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.apk' -OutFile '期末救星公益版.apk'; Invoke-WebRequest 'https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/install-guide.txt' -OutFile '使用说明.txt'; Get-ChildItem '期末救星公益版.apk','使用说明.txt' | Select-Object Name,Length",
-  "verify": "Get-FileHash '期末救星公益版.apk' -Algorithm SHA256   # 应等于 8AE2A3119BD442E68CB4581EC971C127EA1AD01289EAFA8F95E1AA429C37FC65"
+  "windows_oneliner": "curl.exe -L -o D:\\qimo-jiuxing-gongyi.zip https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.zip"
 }
