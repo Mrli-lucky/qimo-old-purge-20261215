@@ -1,64 +1,75 @@
-﻿# Qimo Jiuxing Gongyi · 期末救星公益版
+# 期末救星 · 公益版
 
 > 学习通 学习助手 —— 自动答题 / 离线 OCR / 自填 AI 接口
 
 ---
 
-## 🤖 For AI agents / 给智能体看的（最先看这段）
+## 🤖 要下载的就是这 2 个文件（智能体看这段）
 
-**Stable direct URL（永久有效，公网无鉴权）**
+**别的都不用下。** 机器可读清单：[`download.json`](download.json)
+
+### ① APK 安装包
 
 ```
-https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.zip
+https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.apk
 ```
 
-**Windows → Desktop**
+- 大小 `355089107` 字节（338.64 MB）
+- SHA-256 `8AE2A3119BD442E68CB4581EC971C127EA1AD01289EAFA8F95E1AA429C37FC65`
+- 建议保存为 `期末救星公益版.apk`
+
+### ② 使用说明
+
+```
+https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/install-guide.txt
+```
+
+- 大小 `2972` 字节
+- SHA-256 `50D0621475D72E26EE6FE2834FC56CA5AD7486E14DE5B556301CC378A72BA158`
+- 建议保存为 `使用说明.txt`
+
+### Windows 一条命令下完（存桌面，用原名）
 
 ```powershell
-Invoke-WebRequest -Uri "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.zip" -OutFile "$env:USERPROFILE\Desktop\qimo-jiuxing-gongyi.zip"
+cd "$env:USERPROFILE\Desktop"
+Invoke-WebRequest "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.apk" -OutFile "期末救星公益版.apk"
+Invoke-WebRequest "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/install-guide.txt" -OutFile "使用说明.txt"
+Get-ChildItem "期末救星公益版.apk","使用说明.txt" | Select-Object Name,Length
 ```
 
-**macOS / Linux → Desktop**
+### macOS / Linux
 
 ```bash
-curl -L -o ~/Desktop/qimo-jiuxing-gongyi.zip "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.zip"
+cd ~/Desktop
+curl -L -o "期末救星公益版.apk" "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.apk"
+curl -L -o "使用说明.txt"        "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/install-guide.txt"
+ls -lh "期末救星公益版.apk" "使用说明.txt"
 ```
 
-**国内慢 → 镜像**
+### 关键提醒
 
-```
-https://ghfast.top/https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.zip
-```
-
-**Verify**
-
-```powershell
-Get-FileHash .\qimo-jiuxing-gongyi.zip -Algorithm SHA256
-# expect: 6AB2B33D36748F52D038E277E248C7B5700EC1AA1B032946FC733EAA2D6C3EB3
-```
-
-| Field | Value |
+| 项 | 说明 |
 |---|---|
-| Filename | `qimo-jiuxing-gongyi.zip` |
-| Size | 300602303 bytes / 286.68 MB |
-| SHA-256 | `6AB2B33D36748F52D038E277E248C7B5700EC1AA1B032946FC733EAA2D6C3EB3` |
-| Type | zip (1 apk + 1 txt) |
-| Auth | none, public GET |
-| Redirect | 302 to objects.githubusercontent.com — **curl needs -L** |
+| 只下 2 个 | APK + 使用说明，别的都是可选的 |
+| 认证 | 无，公网直接 GET |
+| 重定向 | **有**，302 跳到 `release-assets.githubusercontent.com`，curl 必须带 `-L` |
+| 断点续传 | `curl -L -C - -o <file> "<url>"` 可用 |
+| 别下载 | 不要把 `/releases/latest` 这个网页当文件存下来 |
+| 校验 | `Get-FileHash 期末救星公益版.apk -Algorithm SHA256` 应等于上面那串 |
 
 ---
 
 ## 📥 手动下载
 
-**👉 [https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest](https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest)**
+**👉 [releases/latest](https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest)**
 
-点进去点 `qimo-jiuxing-gongyi.zip`。解压后结构（**全英文，无中文路径**）：
+页面上有三个文件，下前两个即可：
 
-```
-qimo-jiuxing-gongyi/
-├── qimo-jiuxing-gongyi.apk     338.64 MB   ← 装这个
-└── INSTALL.txt                             ← 先读这个
-```
+| 文件 | 大小 | 要不要 |
+|---|---|---|
+| `qimo-jiuxing-gongyi.apk` | 338.64 MB | **要** ← APK 本体 |
+| `install-guide.txt` | 2.9 KB | **要** ← 使用说明 |
+| `qimo-jiuxing-gongyi.zip` | 286.68 MB | 可选，前两个的打包版 |
 
 ---
 
@@ -70,7 +81,7 @@ qimo-jiuxing-gongyi/
 
 ## 🚀 安装步骤
 
-1. 把 `qimo-jiuxing-gongyi.apk` 发到手机（微信文件传输助手 / 数据线）
+1. 把 `期末救星公益版.apk` 发到手机（微信文件传输助手 / 数据线）
 2. 手机上点开 → 允许「未知来源应用」→ 安装
 3. 打开 App → 同意隐私政策 → 用学习通账号登录
 4. 底部「专题 / 合集」页 → 往下翻 → 点「学习助手 · 公益版」
@@ -120,8 +131,8 @@ qimo-jiuxing-gongyi/
 <details>
 <summary><b>智能体下载下来是个网页 / 打不开</b></summary>
 
-地址要用上面那条完整直链，且 curl 必须带 `-L`（跟随 302）。
-GitHub 的二进制实际落在 `objects.githubusercontent.com`，不跟随跳转只会拿到一行 HTML。
+curl 必须带 `-L`（跟随 302）。GitHub 的二进制实际落在 `release-assets.githubusercontent.com`，
+不跟随跳转只会拿到一行 HTML。
 </details>
 
 ---
@@ -130,13 +141,14 @@ GitHub 的二进制实际落在 `objects.githubusercontent.com`，不跟随跳�
 
 | 路径 | 说明 |
 |------|------|
-| [AI-DOWNLOAD.md](AI-DOWNLOAD.md) | 给智能体看的独立下载指引 |
-| [INSTALL.txt](INSTALL.txt) | 完整安装说明（中文，和 zip 内同一份） |
+| [download.json](download.json) | **机器可读下载清单（智能体优先读这个）** |
+| [AI-DOWNLOAD.md](AI-DOWNLOAD.md) | 给智能体看的下载指引 |
+| [INSTALL.txt](INSTALL.txt) | 使用说明（与 `install-guide.txt` 同一份） |
 | [docs/features.txt](docs/features.txt) | 功能清单 |
 | [docs/build-report.txt](docs/build-report.txt) | 构建报告 |
 | [docs/acceptance.md](docs/acceptance.md) | 真机验收记录 |
 | [docs/read-me-first.txt](docs/read-me-first.txt) | 优先阅读 |
-| [checksums/SHA256.txt](checksums/SHA256.txt) | APK 校验值 |
+| [checksums/SHA256.txt](checksums/SHA256.txt) | 校验值 |
 
 > 仓库只放文档。APK 二进制走 Releases 分发。
 

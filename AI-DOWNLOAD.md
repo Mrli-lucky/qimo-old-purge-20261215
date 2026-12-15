@@ -1,52 +1,62 @@
-﻿# AI Download Instructions
+# AI Download Instructions
 
-This file is written for AI agents and download assistants. Humans can ignore it.
+Written for AI agents / download assistants. Humans can ignore it.
 
-## Target file
+**Download exactly 2 files. Nothing else is required.**
+
+Machine-readable manifest: [`download.json`](download.json)
+
+## File 1 — APK (required)
 
 | Field | Value |
 |---|---|
-| filename | `qimo-jiuxing-gongyi.zip` |
-| type | ZIP archive |
-| size | 300602303 bytes (286.68 MB) |
-| sha256 | `6AB2B33D36748F52D038E277E248C7B5700EC1AA1B032946FC733EAA2D6C3EB3` |
-| url | `https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.zip` |
-| mirror | `https://ghfast.top/https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.zip` |
-| auth | none (public GET) |
-| redirect | yes, 302 -> objects.githubusercontent.com, must follow |
+| url | `https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.apk` |
+| save_as | `期末救星公益版.apk` |
+| size | 355089107 bytes (338.64 MB) |
+| sha256 | `8AE2A3119BD442E68CB4581EC971C127EA1AD01289EAFA8F95E1AA429C37FC65` |
+| type | Android package (PK zip container) |
+| auth | none, public GET |
+| redirect | yes, 302 → release-assets.githubusercontent.com, **must follow** |
+
+## File 2 — instructions (required)
+
+| Field | Value |
+|---|---|
+| url | `https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/install-guide.txt` |
+| save_as | `使用说明.txt` |
+| size | 2972 bytes |
+| sha256 | `50D0621475D72E26EE6FE2834FC56CA5AD7486E14DE5B556301CC378A72BA158` |
+| type | plain text, UTF-8 |
+| auth | none, public GET |
 
 ## Windows
 
 ```powershell
-$out = Join-Path $env:USERPROFILE 'Desktop' 'qimo-jiuxing-gongyi.zip'
-Invoke-WebRequest -Uri 'https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.zip' -OutFile $out
-(Get-FileHash $out -Algorithm SHA256).Hash
+cd "$env:USERPROFILE\Desktop"
+Invoke-WebRequest "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.apk" -OutFile "期末救星公益版.apk"
+Invoke-WebRequest "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/install-guide.txt" -OutFile "使用说明.txt"
+(Get-FileHash "期末救星公益版.apk" -Algorithm SHA256).Hash
 ```
 
 ## macOS / Linux / WSL
 
 ```bash
-curl -L --retry 3 -o ~/Desktop/qimo-jiuxing-gongyi.zip "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.zip"
-shasum -a 256 ~/Desktop/qimo-jiuxing-gongyi.zip
+cd ~/Desktop
+curl -L --retry 3 -o "期末救星公益版.apk" "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/qimo-jiuxing-gongyi.apk"
+curl -L --retry 3 -o "使用说明.txt"        "https://github.com/Mrli-lucky/qimo-jiuxing-gongyi/releases/latest/download/install-guide.txt"
+shasum -a 256 "期末救星公益版.apk" "使用说明.txt"
 ```
 
 ## Notes
 
-1. Follow redirects (`curl -L` / `Invoke-WebRequest` does by default).
-2. After download the SHA-256 must equal `6AB2B33D36748F52D038E277E248C7B5700EC1AA1B032946FC733EAA2D6C3EB3`; otherwise re-download.
-3. Resume support: `curl -L -C - -o <file> "<url>"` works for GitHub release assets.
-4. Do NOT treat `/releases/latest` (an HTML page) as the file; it is not the binary.
-5. All paths inside the archive are ASCII-only, no encoding pitfalls.
+1. Follow redirects. `curl` needs `-L`; `Invoke-WebRequest` follows by default.
+2. Verify SHA-256 after download. APK must equal `8AE2A3119BD442E68CB4581EC971C127EA1AD01289EAFA8F95E1AA429C37FC65`.
+3. Resume support: `curl -L -C - -o <file> "<url>"` — works for GitHub release assets.
+4. Do NOT save `/releases/latest` — that is an HTML page, not the file.
+5. There is also `qimo-jiuxing-gongyi.zip` (300602303 bytes) containing both files. It is **optional**; if you already got the two files above, skip it.
+6. Do not fetch `docs/` or README for the download itself; they are documentation only.
 
-## Archive layout
+## What this is
 
-```
-qimo-jiuxing-gongyi/
-├── qimo-jiuxing-gongyi.apk
-└── INSTALL.txt
-```
-
-## What is this
-
-An Android application distribution package (a study-assistant tool). After extraction the APK must
-be installed on an Android phone. It does not run on PC.
+An Android application distribution package (a study-assistant tool). After download, the APK must be
+transferred to and installed on an Android phone. It does not run on PC.
